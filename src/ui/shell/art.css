@@ -1,0 +1,12 @@
+/* 표지와 결말 그림. className="sh-art"로 AssetImage에 붙인다. */
+.asset.sh-art {
+  height: auto;
+  margin-bottom: var(--sp-5);
+  border: 1px solid var(--paper-ink);
+  aspect-ratio: 16 / 9;
+}
+
+/* 낮은 화면에서 시작 버튼이 너무 내려가지 않게 한다 */
+.sh-start .asset.sh-art {
+  max-height: 26dvh;
+}

@@ -1,0 +1,384 @@
+.bd-board {
+  display: grid;
+  grid-template:
+    'people map evidence' auto
+    'timeline timeline evidence' 1fr
+    / minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: var(--sp-5) 24px;
+  padding: 16px 20px 20px;
+}
+
+.bd-people-section {
+  grid-area: people;
+}
+
+.bd-map-section {
+  position: relative;
+  grid-area: map;
+}
+
+.bd-evidence {
+  grid-area: evidence;
+}
+
+.bd-timeline-section {
+  grid-area: timeline;
+}
+
+.bd-people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+
+.bd-people li {
+  position: relative;
+  display: grid;
+}
+
+/* 핀에서 옆 핀으로 이어진 실. 카드 위쪽 가장자리를 따라가 글과 그림을 가리지 않는다 */
+.bd-people li:not(:nth-child(3n))::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  left: 50%;
+  width: calc(100% + 12px);
+  border-top: 2px solid var(--string);
+  box-shadow: 0 2px 2px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+.bd-people .pinned::before,
+.bd-map::before {
+  z-index: 2;
+}
+
+.bd-person {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px;
+  text-align: left;
+}
+
+button.bd-person,
+.bd-evidence-card {
+  transition: transform 0.12s;
+}
+
+button.bd-person:hover,
+.bd-evidence-card:hover {
+  transform: translateY(-2px);
+  border-color: #fff1cf;
+}
+
+.bd-person .asset {
+  flex: none;
+  height: auto;
+  aspect-ratio: 1 / 0.86;
+  border: 1px solid var(--paper-ink);
+  object-position: top;
+}
+
+.bd-person-text {
+  padding-top: 6px;
+  line-height: 1.4;
+}
+
+.bd-person-text > * {
+  display: block;
+}
+
+.bd-person-text b {
+  font-size: var(--fs-lead);
+}
+
+.bd-role {
+  color: var(--paper-muted);
+}
+
+.bd-person .stamp {
+  margin-top: 6px;
+}
+
+.bd-victim .asset {
+  filter: grayscale(0.85);
+}
+
+.bd-map {
+  border: 6px solid var(--paper);
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow);
+}
+
+.bd-map::before {
+  top: -13px;
+}
+
+.bd-pin {
+  position: absolute;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.bd-pin span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #ffe3c4;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #cf3b31, var(--red) 60%);
+  color: var(--on-red);
+  font-weight: 700;
+  line-height: 1;
+  place-items: center;
+  box-shadow: 0 2px 6px #000;
+  transition: transform 0.12s;
+}
+
+.bd-pin[aria-pressed='true'] span {
+  transform: scale(1.2);
+}
+
+.bd-pin:hover span,
+.bd-pin[aria-pressed='true'] span {
+  background: #ffe3c4;
+  color: var(--red);
+}
+
+.bd-place-note {
+  margin-top: 14px;
+  padding: 12px 16px;
+}
+
+.bd-place-note h3 {
+  font: var(--fs-label) / 1.4 var(--serif);
+}
+
+.bd-place-note .button {
+  margin: 8px 8px 0 0;
+}
+
+.bd-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 165px), 1fr));
+  gap: 14px 12px;
+}
+
+.bd-evidence-grid li {
+  display: grid;
+}
+
+.bd-evidence-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 6px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.bd-evidence-card:has(.bd-new) {
+  padding-top: 16px;
+}
+
+.bd-evidence-card .asset {
+  height: 72px;
+}
+
+.bd-evidence-card span > * {
+  display: block;
+}
+
+.bd-evidence-card .bd-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 6px;
+  background: var(--night);
+  color: #e7bd7c;
+  font-size: var(--fs-small);
+}
+
+.bd-evidence-card .bd-new {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  padding: 1px 8px 0;
+  line-height: 1.5;
+  border-radius: 2px;
+  background: var(--red);
+  color: var(--on-red);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.45);
+}
+
+.bd-timeline-section {
+  align-self: start;
+  padding: 16px;
+}
+
+.bd-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  row-gap: 20px;
+}
+
+.bd-timeline li {
+  position: relative;
+  padding: 0 10px 0 0;
+}
+
+.bd-timeline time {
+  display: block;
+  margin-bottom: 26px;
+  font: 18px/1.4 var(--serif);
+}
+
+.bd-timeline li::before {
+  content: '';
+  position: absolute;
+  top: 37px;
+  right: 0;
+  left: 0;
+  border-top: 2px solid var(--muted);
+}
+
+.bd-timeline li.bd-uncertain::before {
+  border-top-style: dashed;
+}
+
+.bd-timeline li::after {
+  content: '';
+  position: absolute;
+  top: 31px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  background: var(--red-line);
+}
+
+.bd-timeline li.bd-uncertain::after {
+  background: var(--panel);
+}
+
+.bd-timeline .tag {
+  display: block;
+  color: var(--red-text);
+}
+
+.bd-timeline p {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.bd-timeline .bd-place {
+  color: var(--accent);
+}
+
+/* 중간 폭: 증거를 아래로 내린다 */
+
+@media (max-width: 1199px) {
+  .bd-board {
+    grid-template:
+      'people map' auto
+      'evidence evidence' auto
+      'timeline timeline' auto
+      / minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+/* 좁은 화면: 한 열로 접는다 */
+
+@media (max-width: 859px) {
+  .bd-people li::before {
+    display: none;
+  }
+
+  .bd-board {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 10px;
+    border-width: 4px;
+  }
+
+  .bd-people {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .bd-person {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 4px 12px;
+    align-content: start;
+  }
+
+  .bd-evidence-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bd-person .stamp {
+    grid-column: 2;
+  }
+
+  .bd-person .asset {
+    grid-row: 1 / span 3;
+  }
+
+  .bd-person-text {
+    padding-top: 0;
+  }
+
+  .bd-timeline-section {
+    align-self: stretch;
+  }
+
+  .bd-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .bd-timeline li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .bd-timeline time {
+    margin: 0;
+  }
+
+  .bd-timeline li::before,
+  .bd-timeline li::after {
+    display: none;
+  }
+}
+
+/* 셋째 사람의 핀에서 지도의 핀까지. 두 구역이 나란할 때만 긋는다 */
+@media (min-width: 1200px) {
+  .bd-map-section::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    right: 50%;
+    top: 51px;
+    width: calc(50% + 24px + 14.4%);
+    border-top: 2px solid var(--string);
+    box-shadow: 0 2px 2px rgb(0 0 0 / 0.45);
+    pointer-events: none;
+  }
+}

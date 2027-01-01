@@ -1,0 +1,571 @@
+/* 지목 화면: 위에 종이 세 장, 아래에 시간표와 제출 */
+
+.fn-layout,
+.fn-main,
+.fn-locked {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+}
+
+.fn-intro {
+  color: var(--muted);
+}
+
+.fn-intro strong {
+  margin-left: var(--sp-2);
+  padding: 2px 10px;
+  border: 1px solid var(--red-line);
+  border-radius: 3px;
+  background: var(--panel-alert);
+  color: var(--text);
+}
+
+.fn-panel {
+  min-width: 0;
+  padding: var(--sp-5);
+}
+
+.fn-panel > * + * {
+  margin-top: var(--sp-3);
+}
+
+.fn-panel > :is(h2, h3):first-child {
+  font: var(--fs-label) / 1.5 var(--serif);
+}
+
+/* 종이 세 장 */
+
+.fn-slots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+  padding: 28px 24px 24px;
+}
+
+/* 핀에서 핀으로 이어진 실. 종이 위쪽 가장자리를 따라가 글을 가리지 않는다 */
+.fn-slots::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 27px;
+  right: 16.6%;
+  left: 16.6%;
+  border-top: 2px solid var(--string);
+  box-shadow: 0 2px 2px rgb(0 0 0 / 0.4);
+}
+
+.fn-slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+}
+
+.fn-slot::before {
+  z-index: 2;
+}
+
+/* 이름표. float를 주어야 legend가 테두리 자리를 벗어난다 */
+.fn-slot legend {
+  float: left;
+  align-self: center;
+  min-width: 128px;
+  padding: 4px var(--sp-5);
+  border: 1px solid #57483a;
+  border-radius: 3px;
+  background: linear-gradient(rgb(255 255 255 / 0.05), transparent), var(--night);
+  color: #ece0c8;
+  font: var(--fs-title) / 1.5 var(--serif);
+  text-align: center;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.4);
+  transform: rotate(-1.5deg);
+}
+
+/* 고른 것을 적는 칸 */
+.fn-picked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  padding: var(--sp-3);
+  border: 2px solid var(--red-ink);
+  background: rgb(255 247 226 / 0.35);
+  font: 700 var(--fs-label) / 1.4 var(--serif);
+  text-align: center;
+}
+
+.fn-picked.fn-empty {
+  gap: 0;
+  border: 2px dashed var(--line-strong);
+  background: none;
+  color: var(--muted);
+  font: 400 var(--fs-body) / 1.5 var(--sans);
+}
+
+.fn-picked.fn-empty::before {
+  content: '?' / '';
+  color: var(--paper-ink);
+  font: 48px/1.15 var(--serif);
+}
+
+.fn-picked .tag {
+  padding: 1px 10px;
+  border-width: 2px;
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+.fn-tag-wrong {
+  color: var(--red-ink);
+  transform: rotate(-3deg);
+}
+
+/* 선택지 */
+
+.fn-suspects,
+.fn-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-2);
+}
+
+.fn-option {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  min-height: 52px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  cursor: pointer;
+}
+
+.fn-option:hover {
+  background: var(--panel-hover);
+}
+
+.fn-option:has(input:checked) {
+  border-color: var(--red-ink);
+  background: var(--panel-hover);
+  box-shadow: inset 0 0 0 1px var(--red-ink);
+  font-weight: 700;
+}
+
+.fn-option:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--night);
+}
+
+.fn-option input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.fn-suspect {
+  display: grid;
+  grid-template-columns: 22px 52px minmax(0, 1fr);
+  gap: 0 var(--sp-3);
+  padding-block: 6px;
+}
+
+.fn-suspect input,
+.fn-suspect .fn-portrait {
+  grid-row: 1 / 3;
+}
+
+.fn-portrait {
+  height: 58px;
+  border: 1px solid var(--paper-ink);
+  object-position: top;
+}
+
+.fn-name {
+  align-self: end;
+  font-weight: 700;
+}
+
+.fn-role {
+  align-self: start;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.fn-place {
+  display: block;
+  color: var(--accent);
+}
+
+/* 빗나간 지목 */
+.fn-wrong {
+  border: 1px solid var(--red-line);
+  border-left-width: 6px;
+  background: radial-gradient(600px 200px at 0 0, rgb(210 56 45 / 0.3), transparent), var(--panel-alert);
+}
+
+.fn-wrong h2 {
+  color: var(--red-text);
+}
+
+/* 제출 줄: 화면 아래에 붙는다 */
+
+html:has(.fn-bar) {
+  scroll-padding-bottom: 104px;
+}
+
+.fn-bar {
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-3) var(--sp-6);
+  padding: var(--sp-2) var(--sp-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--bar);
+  box-shadow: 0 -6px 18px rgb(0 0 0 / 0.5);
+}
+
+.fn-bar > p {
+  color: var(--accent);
+}
+
+.fn-checklist {
+  display: flex;
+  gap: var(--sp-2) var(--sp-6);
+  margin-right: auto;
+}
+
+.fn-checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--muted);
+}
+
+.fn-checklist li.fn-done {
+  color: var(--text);
+}
+
+.fn-checklist li:not(.fn-done) .tag {
+  border-style: dashed;
+}
+
+.fn-checklist li.fn-done .tag {
+  border-color: var(--red-line);
+  background: var(--red);
+  color: var(--on-red);
+}
+
+/* 지목하기: 붉은 도장 */
+.fn-submit {
+  min-width: 220px;
+  min-height: 60px;
+  border: 5px double #ffcfc6;
+  border-radius: 6px;
+  font: 700 var(--fs-title) / 1.3 var(--serif);
+  letter-spacing: 0.08em;
+  transform: rotate(-1.5deg);
+  transition: transform 0.12s;
+}
+
+.fn-submit:hover:enabled {
+  transform: rotate(-1.5deg) scale(1.03);
+}
+
+.fn-submit:active:enabled {
+  transform: rotate(-1.5deg) scale(0.97);
+}
+
+.fn-submit:disabled {
+  border: 3px dashed var(--line-strong);
+}
+
+/* 시간표: 증거 보드와 같은 가로 줄 */
+
+.fn-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  row-gap: var(--sp-5);
+}
+
+.fn-timeline li {
+  position: relative;
+  padding-right: var(--sp-3);
+}
+
+.fn-timeline li::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  right: 0;
+  left: 0;
+  border-top: 2px solid var(--line-strong);
+}
+
+.fn-timeline li.fn-uncertain::before {
+  border-top-style: dashed;
+}
+
+.fn-timeline li::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  background: var(--red-line);
+}
+
+.fn-timeline li.fn-uncertain::after {
+  background: var(--panel);
+}
+
+.fn-time {
+  display: block;
+  margin-bottom: 28px;
+  font: var(--fs-lead) / 1.4 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.fn-timeline .fn-tag {
+  display: block;
+  color: var(--red-text);
+}
+
+.fn-timeline p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* 아직 잠긴 화면 */
+
+.fn-lock {
+  padding: var(--sp-8);
+  border-style: dashed;
+  text-align: center;
+}
+
+.fn-lock > :is(h2):first-child {
+  font: var(--fs-display) / 1.4 var(--serif);
+}
+
+.fn-lock p {
+  color: var(--muted);
+}
+
+/* 확인 창과 점수표가 같이 쓰는 줄 */
+
+.fn-rows {
+  margin-bottom: var(--sp-4);
+}
+
+.fn-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fn-rows dt {
+  color: var(--muted);
+}
+
+.fn-rows dd {
+  flex: none;
+  max-width: 60%;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* 결말: 왼쪽에 보고서, 오른쪽에 등급표 */
+
+.fn-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-rows: auto auto 1fr;
+  gap: var(--sp-6);
+  align-items: start;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.fn-result > h2 {
+  grid-column: 1 / -1;
+  width: fit-content;
+  margin: var(--sp-2) auto;
+  padding: var(--sp-2) var(--sp-8);
+  border: 6px double #ffcfc6;
+  border-radius: 6px;
+  background: var(--red);
+  color: var(--on-red);
+  font: 700 40px/1.35 var(--serif);
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 60px rgb(210 56 45 / 0.4);
+  transform: rotate(-2deg);
+}
+
+.fn-failed > h2 {
+  border-color: var(--line-strong);
+  background: var(--panel-2);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.fn-epilogue {
+  grid-row: 2 / 4;
+  min-height: 100%;
+  padding: 40px 48px;
+  font-size: var(--fs-lead);
+  line-height: 1.75;
+}
+
+.fn-rank {
+  text-align: center;
+}
+
+.fn-stamp {
+  display: grid;
+  width: 136px;
+  height: 136px;
+  margin-inline: auto;
+  border: 7px double var(--red-ink);
+  border-radius: 50%;
+  color: var(--red-ink);
+  font: 700 72px/1 var(--serif);
+  place-items: center;
+  mask-image: var(--worn);
+  transform: rotate(-9deg);
+}
+
+.fn-failed .fn-stamp {
+  border-color: var(--paper-muted);
+  color: var(--paper-muted);
+}
+
+.fn-rank strong {
+  font: 700 var(--fs-title) / 1.4 var(--serif);
+}
+
+.fn-score .fn-rows {
+  margin-bottom: 0;
+}
+
+.fn-score .fn-total {
+  border-bottom: 0;
+  font-size: var(--fs-label);
+}
+
+.fn-score .fn-total dt {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.fn-score .fn-total dd {
+  color: var(--accent);
+}
+
+.fn-result > .fn-button {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+@media (max-width: 1199px) {
+  .fn-result {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .fn-slots {
+    gap: var(--sp-3);
+    padding-inline: 12px;
+  }
+
+  .fn-slot {
+    padding-inline: var(--sp-3);
+  }
+}
+
+@media (max-width: 859px) {
+  .fn-slots,
+  .fn-result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fn-slots {
+    gap: 28px;
+    padding: 24px 10px 14px;
+    border-width: 4px;
+  }
+
+  .fn-slots::before {
+    display: none;
+  }
+
+  .fn-bar {
+    flex-wrap: wrap;
+    padding: var(--sp-2) var(--sp-3);
+  }
+
+  .fn-checklist {
+    gap: var(--sp-2) var(--sp-3);
+  }
+
+  .fn-submit {
+    flex: 1 1 100%;
+    min-height: 52px;
+  }
+
+  .fn-panel {
+    padding: var(--sp-4);
+  }
+
+  .fn-picked {
+    min-height: 88px;
+  }
+
+  .fn-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .fn-timeline li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .fn-timeline li::before,
+  .fn-timeline li::after {
+    display: none;
+  }
+
+  .fn-time {
+    margin: 0;
+  }
+
+  .fn-result {
+    grid-template-rows: none;
+  }
+
+  .fn-result > h2 {
+    padding-inline: var(--sp-5);
+    font-size: var(--fs-display);
+  }
+
+  .fn-epilogue {
+    grid-row: auto;
+    min-height: 0;
+    padding: var(--sp-5);
+  }
+}

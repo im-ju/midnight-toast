@@ -1,0 +1,240 @@
+/* 모든 화면이 같이 쓰는 바탕과 조각. 클래스 이름에 구역 머리글자가 없는 것은 여기에만 둔다. */
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-padding: calc(var(--bar-height) + 20px) 0 24px;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  background: radial-gradient(1100px 560px at 50% -80px, rgb(126 82 46 / 0.22), transparent 72%) var(--night);
+  color: var(--text);
+  font: var(--fs-body) / 1.55 var(--sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  line-height: 1.35;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* 고르는 동그라미. 크기와 색을 모든 화면이 같이 쓴다 */
+input[type='radio'] {
+  flex: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--panel-2);
+  cursor: pointer;
+}
+
+input[type='radio']:checked {
+  border-color: var(--red-line);
+  background: radial-gradient(circle, var(--red-line) 0 5px, transparent 6px) var(--panel-2);
+}
+
+@media (forced-colors: active) {
+  input[type='radio'] {
+    appearance: auto;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--night); /* 밝은 종이 위에서도 고리가 보인다 */
+}
+
+/* 스크립트가 초점을 옮기는 제목에는 고리를 그리지 않는다. 제목이 아닌 덩어리에는 그린다 */
+:is(h1, h2, h3, h4)[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 공통 조각 */
+
+/* 종이. 안에 놓인 것의 글자와 선 색도 종이에 맞게 바뀐다.
+ * 겹쳐 뜨는 창(<Sheet>)은 이 안에 두지 않는다. 창까지 종이 색을 물려받는다. */
+.paper {
+  --text: var(--paper-ink);
+  --muted: var(--paper-muted);
+  --accent: #6b3413;
+  --line: rgb(90 70 50 / 0.38);
+  --line-strong: #7d6545;
+  --panel-2: rgb(255 247 226 / 0.42);
+  --panel-hover: rgb(255 247 226 / 0.8);
+  --panel-alert: #e6bfa2;
+  --red-text: var(--red-ink);
+  --note-bg: rgb(255 247 226 / 0.4);
+  --chat-a: #c6b089;
+  --chat-b: #dfae93;
+
+  border: 1px solid var(--paper-line);
+  border-radius: 3px;
+  background: var(--grain), radial-gradient(130% 130% at 30% 0, rgb(255 246 220 / 0.35), transparent 60%), var(--paper);
+  background-blend-mode: soft-light, normal, normal;
+  color: var(--paper-ink);
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(rgb(255 255 255 / 0.025), transparent 140px), var(--grain), var(--panel);
+  box-shadow: var(--shadow-inset);
+}
+
+/* 코르크 판. 종이를 핀으로 꽂는 자리 */
+.cork {
+  border: 8px solid var(--cork-frame);
+  border-radius: 6px;
+  background: var(--grain) var(--cork);
+  box-shadow: inset 0 0 90px rgb(0 0 0 / 0.65);
+}
+
+.pinned {
+  position: relative;
+}
+
+.pinned::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8d7d, var(--string) 45%, #611009);
+  box-shadow: 1px 4px 4px rgb(0 0 0 / 0.55);
+}
+
+.label {
+  width: fit-content;
+  margin-bottom: 14px;
+  padding: 3px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: linear-gradient(rgb(255 255 255 / 0.04), transparent), var(--night);
+  color: var(--text);
+  font: var(--fs-label) / 1.5 var(--serif);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.45);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 0 8px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+
+.topic {
+  display: block;
+  color: var(--paper-muted);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stamp {
+  width: fit-content;
+  padding: 1px 8px;
+  border: 2px solid var(--red-ink);
+  border-radius: 3px;
+  color: var(--red-ink);
+  font-size: 15px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.button:hover:enabled {
+  background: var(--panel-hover);
+}
+
+.button.primary {
+  border-color: var(--red-line);
+  background: linear-gradient(rgb(255 255 255 / 0.08), transparent 60%), var(--red);
+  color: var(--on-red);
+  font-weight: 700;
+}
+
+.button.primary:hover:enabled {
+  background: var(--red-hover);
+}
+
+.button:active:enabled {
+  transform: translateY(1px);
+}
+
+/* 꺼진 버튼: 흐리게 하지 않고 점선 테두리와 빈 바탕으로 알린다 */
+.button:disabled,
+.button.primary:disabled {
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

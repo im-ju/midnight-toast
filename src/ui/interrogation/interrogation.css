@@ -1,0 +1,660 @@
+/* 심문실: 위에 용의자 줄, 왼쪽에 초상, 오른쪽에 기록 */
+
+.ig-screen {
+  display: grid;
+  grid-template:
+    'lead lead' auto
+    'picker picker' auto
+    'profile record' 1fr
+    / minmax(300px, 420px) minmax(0, 1fr);
+  gap: var(--sp-4) var(--sp-8);
+  align-items: start;
+}
+
+.ig-lead {
+  grid-area: lead;
+  color: var(--muted);
+}
+
+/* 고르는 줄과 초상을 바깥 격자에 따로 놓는다 */
+.ig-side {
+  display: contents;
+}
+
+.ig-record,
+.ig-record > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+}
+
+.ig-record {
+  grid-area: record;
+  gap: var(--sp-8);
+}
+
+/* 구역 제목: 이름표와 그 옆의 선 */
+.ig-record h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  font: var(--fs-label) / 1.5 var(--serif);
+}
+
+.ig-record h2::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+/* 용의자 줄 */
+
+.ig-picker {
+  display: grid;
+  grid-area: picker;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--sp-3);
+}
+
+.ig-picker button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--tap);
+  padding: 6px var(--sp-3) 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--muted);
+  text-align: left;
+}
+
+.ig-picker button:hover {
+  border-color: var(--line-strong);
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.ig-picker button[aria-pressed='true'] {
+  border-color: var(--red-line);
+  background: linear-gradient(90deg, rgb(163 34 28 / 0.35), transparent), var(--panel-alert);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.ig-picker .ig-thumb {
+  flex: none;
+  width: 48px;
+  height: 54px;
+  border: 2px solid var(--line-strong);
+  object-position: top;
+}
+
+.ig-picker button[aria-pressed='true'] .ig-thumb {
+  border-color: var(--paper);
+}
+
+.ig-picker button[aria-pressed='false']:not(:hover) .ig-thumb {
+  filter: grayscale(0.7) brightness(0.8);
+}
+
+/* 표시를 이름 아래에 두어 이름이 자리를 뺏기지 않게 한다 */
+.ig-who {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.ig-new {
+  padding: 0 var(--sp-2);
+  border-radius: var(--radius);
+  background: var(--red);
+  color: var(--on-red);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 초상: 한쪽 거울 너머로 보는 취조실 */
+
+.ig-profile {
+  position: relative;
+  grid-area: profile;
+  padding-bottom: var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(#101a2b, #0a0d14 82%);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.ig-profile .ig-portrait {
+  height: auto;
+  aspect-ratio: 8 / 9;
+  background: none;
+}
+
+/* 유리에 비친 빛과 어두운 가장자리 */
+.ig-profile::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 9%, rgb(150 190 235 / 0.2) 9.3%, transparent 10.4%),
+    linear-gradient(112deg, transparent 58%, rgb(150 190 235 / 0.08) 58.2% 68%, transparent 68.2%),
+    linear-gradient(180deg, transparent 58%, rgb(10 13 20 / 0.92) 84%),
+    radial-gradient(120% 90% at 50% 38%, transparent 55%, rgb(5 7 12 / 0.75));
+  pointer-events: none;
+}
+
+/* 녹화 불빛 */
+.ig-profile::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red-line);
+  box-shadow: 0 0 0 4px rgb(210 56 45 / 0.25), 0 0 16px 4px rgb(210 56 45 / 0.6);
+  animation: ig-rec 2s ease-in-out infinite;
+}
+
+@keyframes ig-rec {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ig-nameplate {
+  position: relative;
+  z-index: 2;
+  margin: -72px var(--sp-4) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--red-line);
+  border-radius: 3px;
+  background: rgb(12 15 21 / 0.94);
+}
+
+.ig-nameplate h2 {
+  font: var(--fs-display) / 1.35 var(--serif);
+}
+
+.ig-nameplate p {
+  color: var(--muted);
+}
+
+/* 진술: 조서에서 떼어 낸 종이 */
+
+.ig-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+}
+
+.ig-statement,
+.ig-target {
+  position: relative;
+  padding: var(--sp-3) var(--sp-5) var(--sp-4) 60px;
+}
+
+/* 철한 구멍과 붉은 세로줄 */
+.ig-statement::before,
+.ig-target::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 44px;
+  border-right: 2px solid rgb(163 34 28 / 0.4);
+  background: radial-gradient(circle at 50% 50%, var(--night) 0 5px, rgb(90 70 50 / 0.5) 6px, transparent 7px) center / 44px 32px repeat-y;
+}
+
+.ig-statement-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: var(--tap);
+}
+
+.ig-statement p,
+.ig-target p {
+  max-width: var(--measure);
+  font-size: var(--fs-lead);
+}
+
+.ig-statement .button {
+  border: 2px solid var(--red-ink);
+  color: var(--red-ink);
+  font-weight: 700;
+}
+
+.ig-statement .button:hover:enabled {
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.ig-statement .button:disabled {
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+}
+
+/* 번복된 진술: 바랜 종이와 큰 도장 */
+.ig-retracted {
+  --paper: #cbbb99;
+  --paper-muted: #403019;
+  --red-ink: #760f0a;
+
+  box-shadow: none;
+}
+
+.ig-retracted p {
+  color: var(--paper-muted);
+}
+
+.ig-retracted s {
+  text-decoration: line-through 2px var(--red-ink);
+}
+
+.ig-retracted .stamp {
+  padding: 2px 14px;
+  border-width: 3px;
+  font: 700 var(--fs-label) / 1.4 var(--serif);
+  transform: rotate(-5deg);
+}
+
+/* 질문: 번호와 화살표가 붙은 카드 */
+
+.ig-record section > ul.ig-list {
+  counter-reset: ig-q;
+}
+
+.ig-question {
+  counter-increment: ig-q;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(rgb(255 255 255 / 0.03), transparent), var(--panel-2);
+  text-align: left;
+}
+
+.ig-question::before {
+  content: counter(ig-q) / '';
+  display: grid;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-family: var(--serif);
+  line-height: 1;
+  place-items: center;
+}
+
+.ig-question::after {
+  content: '→' / '';
+  flex: none;
+  color: var(--accent);
+  font-size: var(--fs-label);
+}
+
+.ig-question > span:first-child {
+  flex: 1;
+}
+
+.ig-question:hover:enabled {
+  border-color: var(--red-line);
+  background: var(--panel-alert);
+}
+
+.ig-question.ig-asked {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.ig-question.ig-asked::before {
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+
+.ig-question.ig-asked::after {
+  content: '↓' / '';
+  color: var(--muted);
+}
+
+.ig-question:disabled {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+
+.ig-asked-tag {
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+/* 지난 문답 */
+
+.ig-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.ig-entry h3 {
+  color: var(--accent);
+  font-size: var(--fs-lead);
+}
+
+/* 용의자의 말은 종이 말풍선 */
+:is(.ig-entry, .ig-outcome) .quote blockquote {
+  position: relative;
+  width: fit-content;
+  margin-top: var(--sp-2);
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: var(--shadow);
+}
+
+:is(.ig-entry, .ig-outcome) .quote blockquote::after {
+  position: static;
+}
+
+:is(.ig-entry, .ig-outcome) .quote figcaption {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ig-quoted {
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+.ig-entry.ig-miss {
+  border-style: dashed;
+  border-left-style: solid;
+}
+
+.ig-entry.ig-miss h3 {
+  color: var(--muted);
+}
+
+.ig-entry.ig-contradiction {
+  border-color: var(--red-line);
+  background: radial-gradient(500px 220px at 0 0, rgb(210 56 45 / 0.28), transparent), var(--panel-alert);
+}
+
+.ig-entry.ig-contradiction h3 {
+  width: fit-content;
+  padding: 2px 14px;
+  border: 3px solid var(--red-line);
+  border-radius: 3px;
+  color: var(--red-text);
+  font: 700 var(--fs-label) / 1.4 var(--serif);
+  transform: rotate(-1.5deg);
+}
+
+@media (min-width: 860px) and (min-height: 760px) {
+  .ig-profile {
+    position: sticky;
+    top: calc(var(--bar-height) + var(--sp-4));
+  }
+}
+
+/* 모순 지적 창 */
+
+.ig-sheet,
+.ig-outcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+
+.ig-sheet h3 {
+  font: var(--fs-label) / 1.4 var(--serif);
+}
+
+.ig-evidence-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--sp-3);
+}
+
+.ig-evidence {
+  display: flex;
+  gap: var(--sp-3);
+  width: 100%;
+  height: 100%;
+  padding: var(--sp-2);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.ig-evidence:hover {
+  border-color: var(--red-line);
+  outline: 2px solid var(--red-line);
+}
+
+.ig-evidence .ig-thumb {
+  flex: none;
+  width: 80px;
+  height: 80px;
+}
+
+.ig-evidence > span {
+  display: grid;
+  gap: 2px;
+  align-content: center;
+}
+
+.ig-items {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+
+.ig-items legend {
+  margin-bottom: var(--sp-2);
+  font-weight: 700;
+}
+
+.ig-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--tap);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  cursor: pointer;
+}
+
+.ig-item:hover {
+  background: var(--panel-hover);
+}
+
+.ig-item:has(:checked) {
+  border-color: var(--red-line);
+  background: var(--panel-alert);
+}
+
+.ig-item-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-left: 4px solid var(--red-line);
+  background: rgb(0 0 0 / 0.2);
+}
+
+.ig-item-detail > .asset {
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+/* 결과 */
+
+.ig-outcome-miss h3 {
+  color: var(--muted);
+}
+
+/* 모순을 짚은 순간: 붉은 빛살, 큰 도장, 진술에 그은 붉은 펜 */
+.ig-outcome-contradiction {
+  margin: 0 -20px;
+  padding: var(--sp-8) 20px 0;
+  background:
+    radial-gradient(closest-side, rgb(210 56 45 / 0.5), transparent) 50% 0 / 900px 300px no-repeat,
+    repeating-conic-gradient(from 0deg at 50% 78px, rgb(210 56 45 / 0.13) 0 5deg, transparent 5deg 12deg),
+    var(--panel-alert);
+}
+
+.ig-outcome-contradiction h3 {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto var(--sp-3);
+  padding: var(--sp-2) var(--sp-6);
+  border: 5px double #ffd9cf;
+  border-radius: var(--radius);
+  background: var(--red);
+  color: var(--on-red);
+  font: 700 var(--fs-hero) / 1.35 var(--serif);
+  text-align: center;
+  box-shadow: 0 6px 30px rgb(210 56 45 / 0.6);
+  transform: rotate(-3deg);
+  animation: ig-slam 0.32s cubic-bezier(0.2, 1.4, 0.5, 1);
+}
+
+@keyframes ig-slam {
+  from {
+    opacity: 0;
+    transform: rotate(-9deg) scale(1.9);
+  }
+}
+
+.ig-sheet:has(.ig-outcome-contradiction) {
+  gap: 0;
+}
+
+.ig-sheet:has(.ig-outcome-contradiction) .ig-target {
+  margin-bottom: 20px;
+}
+
+.ig-sheet:has(.ig-outcome-contradiction) .ig-target p {
+  text-decoration: underline wavy 2px var(--red-line);
+  text-underline-offset: 5px;
+  line-height: 1.8;
+}
+
+.sheet:has(.ig-outcome-contradiction) {
+  border-color: var(--red-line);
+  box-shadow: 0 0 80px rgb(210 56 45 / 0.45);
+}
+
+.sheet:has(.ig-outcome-contradiction)::backdrop {
+  background: rgb(26 4 3 / 0.86);
+}
+
+/* 결과 창의 버튼 줄은 창 너비에 맞춘다 */
+.ig-outcome-contradiction .sheet-actions {
+  margin-top: 0;
+}
+
+@media (max-width: 1199px) {
+  .ig-screen {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    column-gap: var(--sp-5);
+  }
+
+  .ig-picker {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 859px) {
+  .ig-screen {
+    grid-template: 'lead' 'picker' 'profile' 'record' / minmax(0, 1fr);
+  }
+
+  .ig-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+
+  .ig-picker button {
+    gap: var(--sp-2);
+  }
+
+  /* 초상과 이름을 나란히 놓아 진술이 빨리 나오게 한다 */
+  .ig-profile {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    align-items: end;
+    padding: 0;
+  }
+
+  .ig-profile::before {
+    display: none;
+  }
+
+  .ig-nameplate {
+    align-self: stretch;
+    align-content: center;
+    margin: 0;
+    padding-right: 36px;
+    border-width: 0 0 0 4px;
+    background: none;
+  }
+
+  .ig-nameplate h2 {
+    font-size: var(--fs-title);
+  }
+
+  .ig-statement,
+  .ig-target {
+    padding-left: 44px;
+    padding-right: var(--sp-4);
+  }
+
+  .ig-statement::before,
+  .ig-target::before {
+    width: 32px;
+  }
+
+  .ig-question {
+    padding-inline: var(--sp-3);
+  }
+
+  .ig-entry {
+    padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  }
+
+  .ig-outcome-contradiction h3 {
+    font-size: var(--fs-title);
+  }
+}

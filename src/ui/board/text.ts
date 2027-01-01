@@ -1,0 +1,17 @@
+export const boardText = {
+  suspects: '용의자',
+  victim: '피해자',
+  map: '현장 지도',
+  evidence: '증거',
+  timeline: '시간표',
+  interrogate: (name: string) => `${name} 심문하기`,
+  person: (age: number | undefined, role: string) => (age === undefined ? role : `${age}세 · ${role}`),
+  retracted: (n: number) => `번복된 진술 ${n}`,
+  secrets: (n: number) => `드러난 비밀 ${n}`,
+  pin: (n: number, name: string) => `${n}번 위치: ${name}`,
+  pinPrompt: '지도의 번호를 누르면 그 위치의 설명과 관련 단서를 볼 수 있습니다.',
+  isNew: '새 단서',
+  uncertain: '미확정',
+  noEvidence: '아직 모은 증거가 없습니다.',
+  noTimeline: '아직 확인된 시각이 없습니다.',
+};

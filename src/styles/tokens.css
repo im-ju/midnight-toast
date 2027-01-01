@@ -1,0 +1,81 @@
+:root {
+  color-scheme: dark;
+
+  /* 바탕 */
+  --night: #0c0f15; /* 화면 바탕 */
+  --bar: #10141b; /* 내비게이션 */
+  --panel: #161a22; /* 어두운 판 */
+  --panel-2: #1f242e; /* 판 위의 버튼, 표 머리글 */
+  --panel-hover: #2c3340;
+  --panel-alert: #2a1312; /* 붉은 강조 판 */
+  --cork: #684a31;
+  --cork-frame: #2b211a;
+  --note-bg: rgb(255 255 255 / 0.05); /* 메모 블록 */
+  --chat-a: #343b49; /* 말풍선 */
+  --chat-b: #5a2a22;
+
+  /* 어두운 바탕 위의 글자와 선 */
+  --text: #ece0c8;
+  --muted: #b5a68c; /* 보조 글 */
+  --accent: #e7bd7c; /* 꼬리표, 위치 이름 */
+  --line: #57483a;
+  --line-strong: #7a6650;
+
+  /* 종이 */
+  --paper: #d8c6a2;
+  --paper-line: #a8926b;
+  --paper-ink: #251c14;
+  --paper-muted: #5a4632;
+
+  /* 붉은 강조 */
+  --red: #a3221c; /* 채움. 위에는 --on-red 글자 */
+  --red-hover: #bd2c25;
+  --red-line: #d2382d;
+  --red-text: #ff6a5c; /* 어두운 바탕 위의 붉은 글자. 종이 위에서는 --red */
+  --on-red: #fff;
+  --red-ink: #8a1812; /* 종이 위의 붉은 글자와 도장 */
+  --string: #b8261d; /* 핀을 잇는 실 */
+  --focus: #ffd479; /* 초점, 방금 생긴 항목, 고른 항목 */
+
+  /* 글꼴. 외부 글꼴은 쓰지 않는다. */
+  --sans: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --serif: 'Apple Myungjo', AppleMyungjo, 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif;
+  --fs-small: 14px; /* 꼬리표와 도장에만. 본문에는 쓰지 않는다 */
+  --fs-body: 16px;
+  --fs-lead: 18px;
+  --fs-label: 20px;
+  --fs-title: 24px;
+  --fs-display: 28px;
+  --fs-hero: 36px; /* 도장, 단계 제목처럼 한 화면에 하나뿐인 글 */
+  --measure: 44em; /* 본문 한 줄의 최대 길이. 한글로 60자쯤 */
+
+  /* 간격과 크기 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --radius: 4px;
+  --tap: 44px; /* 누르는 대상의 최소 크기 */
+  --bar-height: 68px; /* 위에 붙는 내비게이션 높이. 내비게이션이 이 높이로 그려지고, sticky의 top에도 쓴다 */
+  --shadow: 0 3px 10px rgb(0 0 0 / 0.45);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / 0.05), inset 0 0 40px rgb(0 0 0 / 0.25);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* 도장 자국의 닳은 부분. mask-image로 쓴다 */
+  --worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 3.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+
+/* 폭 기준 (미디어쿼리에는 변수를 쓸 수 없어 숫자로 맞춘다)
+ *   1200px 이상        기준 화면
+ *   860px ~ 1199px     두 단
+ *   859px 이하         한 열
+ */
+
+@media (max-width: 859px) {
+  :root {
+    --bar-height: 53px;
+  }
+}

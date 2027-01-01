@@ -1,0 +1,1795 @@
+{
+  "caseId": "case-dev",
+  "title": "개발용 더미 사건",
+  "subtitle": "화면과 규칙을 확인하는 자리 표시 데이터",
+  "fileNo": "DEV-00",
+  "rules": {
+    "detectiveRequests": 3,
+    "voteCount": 1,
+    "hintLevels": 3,
+    "retryOnWrongAccusation": 1
+  },
+  "victim": {
+    "id": "victim",
+    "name": "피해자",
+    "age": 40,
+    "role": "피해자 역할",
+    "portrait": "assets/portraits/victim.jpg",
+    "blurb": "피해자의 한 줄 소개 자리입니다."
+  },
+  "suspects": [
+    {
+      "id": "s-b",
+      "name": "용의자 B",
+      "age": 31,
+      "role": "역할 B",
+      "portrait": "assets/portraits/manager.jpg",
+      "blurb": "용의자 B의 한 줄 소개 자리입니다.",
+      "relation": "용의자 B와 피해자의 관계 자리",
+      "secrets": [
+        "sec-b-1",
+        "sec-b-2"
+      ],
+      "statements": [
+        {
+          "id": "st-b-1",
+          "topic": "주제 1",
+          "text": "B의 첫 번째 진술. 자리 표시 문장입니다.",
+          "retractedBy": "contra:c-b-1"
+        },
+        {
+          "id": "st-b-2",
+          "topic": "주제 2",
+          "text": "B의 두 번째 진술. 자리 표시 문장입니다.",
+          "requires": [
+            "stage:stage-3"
+          ]
+        },
+        {
+          "id": "st-b-3",
+          "topic": "주제 3",
+          "text": "B의 세 번째 진술. 질문 2에 답한 뒤에 쌓입니다.",
+          "requires": [
+            "asked:q-b-2"
+          ],
+          "retractedBy": "contra:c-b-2"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q-b-1",
+          "text": "B에게 하는 질문 1",
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-b",
+              "text": "B의 질문 1 답변."
+            }
+          ],
+          "grants": [
+            "extra:timeline-b"
+          ]
+        },
+        {
+          "id": "q-b-2",
+          "text": "B에게 하는 질문 2",
+          "requires": [
+            "stage:stage-2"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-b",
+              "text": "B의 질문 2 답변."
+            },
+            {
+              "type": "note",
+              "text": "새 진술이 쌓이는 질문의 자리 표시입니다."
+            }
+          ]
+        },
+        {
+          "id": "q-b-3",
+          "text": "B에게 하는 질문 3 (모순을 지적한 뒤 열림)",
+          "requires": [
+            "contra:c-b-1"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-b",
+              "text": "B의 질문 3 답변."
+            }
+          ]
+        }
+      ],
+      "missLines": [
+        "B의 빗나간 지적 대사 1.",
+        "B의 빗나간 지적 대사 2.",
+        "B의 빗나간 지적 대사 3."
+      ]
+    },
+    {
+      "id": "s-c",
+      "name": "용의자 C",
+      "age": 32,
+      "role": "역할 C",
+      "portrait": "assets/portraits/baseball-player.jpg",
+      "blurb": "용의자 C의 한 줄 소개 자리입니다.",
+      "relation": "용의자 C와 피해자의 관계 자리",
+      "secrets": [
+        "sec-c-1",
+        "sec-c-2"
+      ],
+      "statements": [
+        {
+          "id": "st-c-1",
+          "topic": "주제 1",
+          "text": "C의 첫 번째 진술. 자리 표시 문장입니다.",
+          "retractedBy": "contra:c-c-1"
+        },
+        {
+          "id": "st-c-2",
+          "topic": "주제 2",
+          "text": "C의 두 번째 진술. 자리 표시 문장입니다.",
+          "requires": [
+            "stage:stage-3"
+          ]
+        },
+        {
+          "id": "st-c-3",
+          "topic": "주제 3",
+          "text": "C의 세 번째 진술. 질문 2에 답한 뒤에 쌓입니다.",
+          "requires": [
+            "asked:q-c-2"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q-c-1",
+          "text": "C에게 하는 질문 1",
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-c",
+              "text": "C의 질문 1 답변."
+            }
+          ]
+        },
+        {
+          "id": "q-c-2",
+          "text": "C에게 하는 질문 2",
+          "requires": [
+            "stage:stage-2"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-c",
+              "text": "C의 질문 2 답변."
+            },
+            {
+              "type": "note",
+              "text": "새 진술이 쌓이는 질문의 자리 표시입니다."
+            }
+          ]
+        },
+        {
+          "id": "q-c-3",
+          "text": "C에게 하는 질문 3 (모순을 지적한 뒤 열림)",
+          "requires": [
+            "contra:c-c-1"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-c",
+              "text": "C의 질문 3 답변."
+            }
+          ]
+        }
+      ],
+      "missLines": [
+        "C의 빗나간 지적 대사 1.",
+        "C의 빗나간 지적 대사 2.",
+        "C의 빗나간 지적 대사 3."
+      ]
+    },
+    {
+      "id": "s-a",
+      "name": "용의자 A",
+      "age": 30,
+      "role": "역할 A",
+      "portrait": "assets/portraits/professor.jpg",
+      "blurb": "용의자 A의 한 줄 소개 자리입니다.",
+      "relation": "용의자 A와 피해자의 관계 자리",
+      "secrets": [
+        "sec-a-1",
+        "sec-a-2"
+      ],
+      "statements": [
+        {
+          "id": "st-a-1",
+          "topic": "주제 1",
+          "text": "A의 첫 번째 진술. 자리 표시 문장입니다. 줄바꿈을 확인하려고 일부러 길게 적었습니다. 실제 사건의 글이 아닙니다.",
+          "retractedBy": "contra:c-a-1"
+        },
+        {
+          "id": "st-a-2",
+          "topic": "주제 2",
+          "text": "A의 두 번째 진술. 자리 표시 문장입니다.",
+          "requires": [
+            "stage:stage-3"
+          ]
+        },
+        {
+          "id": "st-a-3",
+          "topic": "주제 3",
+          "text": "A의 세 번째 진술. 질문 2에 답한 뒤에 쌓입니다.",
+          "requires": [
+            "asked:q-a-2"
+          ],
+          "retractedBy": "contra:c-a-2"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q-a-1",
+          "text": "A에게 하는 질문 1",
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-a",
+              "text": "A의 질문 1 답변. 자리 표시 문장입니다. 줄바꿈을 확인하려고 일부러 길게 적었습니다. 실제 사건의 글이 아닙니다."
+            }
+          ]
+        },
+        {
+          "id": "q-a-2",
+          "text": "A에게 하는 질문 2",
+          "requires": [
+            "stage:stage-2"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-a",
+              "text": "A의 질문 2 답변."
+            },
+            {
+              "type": "note",
+              "text": "새 진술이 쌓이는 질문의 자리 표시입니다."
+            }
+          ]
+        },
+        {
+          "id": "q-a-3",
+          "text": "A에게 하는 질문 3 (모순을 지적한 뒤 열림)",
+          "requires": [
+            "contra:c-a-1"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-a",
+              "text": "A의 질문 3 답변."
+            }
+          ]
+        }
+      ],
+      "missLines": [
+        "A의 빗나간 지적 대사 1.",
+        "A의 빗나간 지적 대사 2.",
+        "A의 빗나간 지적 대사 3."
+      ]
+    },
+    {
+      "id": "s-d",
+      "name": "용의자 D",
+      "age": 33,
+      "role": "역할 D",
+      "portrait": "assets/portraits/fitness-coach.jpg",
+      "blurb": "용의자 D의 한 줄 소개 자리입니다.",
+      "relation": "용의자 D와 피해자의 관계 자리",
+      "secrets": [
+        "sec-d-1",
+        "sec-d-2"
+      ],
+      "statements": [
+        {
+          "id": "st-d-1",
+          "topic": "주제 1",
+          "text": "D의 첫 번째 진술. 자리 표시 문장입니다.",
+          "retractedBy": "contra:c-d-1"
+        },
+        {
+          "id": "st-d-2",
+          "topic": "주제 2",
+          "text": "D의 두 번째 진술. 자리 표시 문장입니다.",
+          "requires": [
+            "stage:stage-3"
+          ]
+        },
+        {
+          "id": "st-d-3",
+          "topic": "주제 3",
+          "text": "D의 세 번째 진술. 질문 2에 답한 뒤에 쌓입니다.",
+          "requires": [
+            "asked:q-d-2"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q-d-1",
+          "text": "D에게 하는 질문 1",
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-d",
+              "text": "D의 질문 1 답변."
+            }
+          ]
+        },
+        {
+          "id": "q-d-2",
+          "text": "D에게 하는 질문 2",
+          "requires": [
+            "stage:stage-2"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-d",
+              "text": "D의 질문 2 답변."
+            },
+            {
+              "type": "note",
+              "text": "새 진술이 쌓이는 질문의 자리 표시입니다."
+            }
+          ]
+        },
+        {
+          "id": "q-d-3",
+          "text": "D에게 하는 질문 3 (모순을 지적한 뒤 열림)",
+          "requires": [
+            "contra:c-d-1"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-d",
+              "text": "D의 질문 3 답변."
+            }
+          ]
+        }
+      ],
+      "missLines": [
+        "D의 빗나간 지적 대사 1.",
+        "D의 빗나간 지적 대사 2.",
+        "D의 빗나간 지적 대사 3."
+      ]
+    },
+    {
+      "id": "s-e",
+      "name": "용의자 E",
+      "age": 34,
+      "role": "역할 E",
+      "portrait": "assets/portraits/influencer.jpg",
+      "blurb": "용의자 E의 한 줄 소개 자리입니다.",
+      "relation": "용의자 E와 피해자의 관계 자리",
+      "secrets": [
+        "sec-e-1",
+        "sec-e-2"
+      ],
+      "statements": [
+        {
+          "id": "st-e-1",
+          "topic": "주제 1",
+          "text": "E의 첫 번째 진술. 자리 표시 문장입니다.",
+          "retractedBy": "contra:c-e-1"
+        },
+        {
+          "id": "st-e-2",
+          "topic": "주제 2",
+          "text": "E의 두 번째 진술. 자리 표시 문장입니다.",
+          "requires": [
+            "stage:stage-3"
+          ]
+        },
+        {
+          "id": "st-e-3",
+          "topic": "주제 3",
+          "text": "E의 세 번째 진술. 질문 2에 답한 뒤에 쌓입니다.",
+          "requires": [
+            "asked:q-e-2"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q-e-1",
+          "text": "E에게 하는 질문 1",
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-e",
+              "text": "E의 질문 1 답변."
+            }
+          ]
+        },
+        {
+          "id": "q-e-2",
+          "text": "E에게 하는 질문 2",
+          "requires": [
+            "stage:stage-2"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-e",
+              "text": "E의 질문 2 답변."
+            },
+            {
+              "type": "note",
+              "text": "새 진술이 쌓이는 질문의 자리 표시입니다."
+            }
+          ]
+        },
+        {
+          "id": "q-e-3",
+          "text": "E에게 하는 질문 3 (모순을 지적한 뒤 열림)",
+          "requires": [
+            "contra:c-e-1"
+          ],
+          "answer": [
+            {
+              "type": "quote",
+              "speaker": "s-e",
+              "text": "E의 질문 3 답변."
+            }
+          ]
+        }
+      ],
+      "missLines": [
+        "E의 빗나간 지적 대사 1.",
+        "E의 빗나간 지적 대사 2.",
+        "E의 빗나간 지적 대사 3."
+      ]
+    }
+  ],
+  "map": {
+    "image": "assets/maps/masquerade-hall.webp",
+    "alt": "개발용 평면도",
+    "locations": [
+      {
+        "id": "loc-1",
+        "name": "위치 1",
+        "x": 25,
+        "y": 26,
+        "description": "위치 1의 설명 자리입니다."
+      },
+      {
+        "id": "loc-2",
+        "name": "위치 2",
+        "x": 10,
+        "y": 42,
+        "description": "위치 2의 설명 자리입니다."
+      },
+      {
+        "id": "loc-3",
+        "name": "위치 3",
+        "x": 56,
+        "y": 18,
+        "description": "위치 3의 설명 자리입니다."
+      },
+      {
+        "id": "loc-4",
+        "name": "위치 4",
+        "x": 86,
+        "y": 36,
+        "description": "위치 4의 설명 자리입니다."
+      },
+      {
+        "id": "loc-5",
+        "name": "위치 5",
+        "x": 51,
+        "y": 74,
+        "description": "위치 5의 설명 자리입니다."
+      },
+      {
+        "id": "loc-6",
+        "name": "위치 6",
+        "x": 75,
+        "y": 66,
+        "description": "위치 6의 설명 자리입니다."
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-01",
+      "name": "증거 1",
+      "kind": "object",
+      "image": "assets/evidence/wine-glass.jpg",
+      "summary": "증거 1의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b1-ev"
+      ],
+      "round": 1,
+      "detail": [
+        {
+          "type": "p",
+          "text": "증거 1의 상세 설명. 자리 표시 문장입니다. 줄바꿈을 확인하려고 일부러 길게 적었습니다. 실제 사건의 글이 아닙니다."
+        },
+        {
+          "type": "list",
+          "items": [
+            "목록 항목 1",
+            "목록 항목 2",
+            "목록 항목 3"
+          ]
+        }
+      ],
+      "locationId": "loc-3"
+    },
+    {
+      "id": "ev-02",
+      "name": "증거 2",
+      "kind": "object",
+      "image": "assets/evidence/mask.jpg",
+      "summary": "증거 2의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b1-ev"
+      ],
+      "round": 1,
+      "detail": [
+        {
+          "type": "p",
+          "text": "증거 2의 상세 설명."
+        },
+        {
+          "type": "quote",
+          "speaker": "용의자 A",
+          "text": "증거 2에 관한 인용문 자리."
+        }
+      ],
+      "locationId": "loc-1"
+    },
+    {
+      "id": "ev-03",
+      "name": "증거 3",
+      "kind": "object",
+      "image": "assets/evidence/vial.jpg",
+      "summary": "증거 3의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b2-doc"
+      ],
+      "round": 2,
+      "detail": [
+        {
+          "type": "p",
+          "text": "증거 3의 상세 설명."
+        },
+        {
+          "type": "note",
+          "text": "증거 3의 메모 자리."
+        }
+      ],
+      "locationId": "loc-4"
+    },
+    {
+      "id": "ev-04",
+      "name": "증거 4 (문자 묶음)",
+      "kind": "messages",
+      "image": "assets/evidence/phone.jpg",
+      "summary": "증거 4의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b2-msg"
+      ],
+      "round": 2,
+      "detail": [
+        {
+          "type": "p",
+          "text": "문자 묶음의 설명 자리입니다."
+        }
+      ],
+      "items": [
+        {
+          "id": "msg-1",
+          "label": "문자 묶음 1",
+          "time": "1일차 11:00",
+          "detail": [
+            {
+              "type": "chat",
+              "title": "대화방 1",
+              "messages": [
+                {
+                  "from": "피해자",
+                  "text": "문자 1-1 자리",
+                  "time": "11:00"
+                },
+                {
+                  "from": "용의자 A",
+                  "text": "문자 1-2 자리. 자리 표시 문장입니다. 줄바꿈을 확인하려고 일부러 길게 적었습니다. 실제 사건의 글이 아닙니다.",
+                  "time": "11:02"
+                },
+                {
+                  "from": "피해자",
+                  "text": "문자 1-3 자리"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "msg-2",
+          "label": "문자 묶음 2",
+          "time": "1일차 12:00",
+          "detail": [
+            {
+              "type": "chat",
+              "title": "대화방 2",
+              "messages": [
+                {
+                  "from": "피해자",
+                  "text": "문자 2-1 자리",
+                  "time": "12:00"
+                },
+                {
+                  "from": "용의자 B",
+                  "text": "문자 2-2 자리.",
+                  "time": "12:02"
+                },
+                {
+                  "from": "피해자",
+                  "text": "문자 2-3 자리"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "msg-3",
+          "label": "문자 묶음 3",
+          "time": "1일차 13:00",
+          "detail": [
+            {
+              "type": "chat",
+              "title": "대화방 3",
+              "messages": [
+                {
+                  "from": "피해자",
+                  "text": "문자 3-1 자리",
+                  "time": "13:00"
+                },
+                {
+                  "from": "용의자 C",
+                  "text": "문자 3-2 자리.",
+                  "time": "13:02"
+                },
+                {
+                  "from": "피해자",
+                  "text": "문자 3-3 자리"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "msg-4",
+          "label": "문자 묶음 4",
+          "time": "1일차 14:00",
+          "detail": [
+            {
+              "type": "chat",
+              "title": "대화방 4",
+              "messages": [
+                {
+                  "from": "피해자",
+                  "text": "문자 4-1 자리",
+                  "time": "14:00"
+                },
+                {
+                  "from": "용의자 D",
+                  "text": "문자 4-2 자리.",
+                  "time": "14:02"
+                },
+                {
+                  "from": "피해자",
+                  "text": "문자 4-3 자리"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "msg-5",
+          "label": "문자 묶음 5",
+          "time": "1일차 15:00",
+          "detail": [
+            {
+              "type": "chat",
+              "title": "대화방 5",
+              "messages": [
+                {
+                  "from": "피해자",
+                  "text": "문자 5-1 자리",
+                  "time": "15:00"
+                },
+                {
+                  "from": "용의자 E",
+                  "text": "문자 5-2 자리.",
+                  "time": "15:02"
+                },
+                {
+                  "from": "피해자",
+                  "text": "문자 5-3 자리"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-05",
+      "name": "증거 5 (문서)",
+      "kind": "document",
+      "image": "assets/evidence/autopsy-report.jpg",
+      "summary": "증거 5의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b2-doc"
+      ],
+      "round": 2,
+      "detail": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "항목 1",
+              "값 1"
+            ],
+            [
+              "항목 2",
+              "값 2"
+            ],
+            [
+              "항목 3",
+              "자리 표시 문장입니다. 줄바꿈을 확인하려고 일부러 길게 적었습니다. 실제 사건의 글이 아닙니다."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "구분",
+            "측정",
+            "비고"
+          ],
+          "rows": [
+            [
+              "행 1",
+              "값 1",
+              "비고 1"
+            ],
+            [
+              "행 2",
+              "값 2",
+              "비고 2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-06",
+      "name": "증거 6 (문서)",
+      "kind": "document",
+      "image": "assets/evidence/invitation.jpg",
+      "summary": "증거 6의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b1-ev"
+      ],
+      "round": 1,
+      "detail": [
+        {
+          "type": "p",
+          "text": "증거 6의 상세 설명."
+        }
+      ],
+      "locationId": "loc-5"
+    },
+    {
+      "id": "ev-07",
+      "name": "증거 7 (사진 묶음)",
+      "kind": "photo",
+      "image": "assets/evidence/dev-07.jpg",
+      "summary": "증거 7의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b3-photo"
+      ],
+      "round": 3,
+      "detail": [
+        {
+          "type": "p",
+          "text": "사진 묶음의 설명 자리입니다."
+        }
+      ],
+      "items": [
+        {
+          "id": "photo-1",
+          "label": "사진 1",
+          "time": "1일차 20:00",
+          "image": "assets/evidence/mask.jpg",
+          "detail": [
+            {
+              "type": "p",
+              "text": "사진 1의 설명 자리입니다."
+            }
+          ]
+        },
+        {
+          "id": "photo-2",
+          "label": "사진 2",
+          "time": "1일차 21:00",
+          "image": "assets/evidence/dev-07-2.jpg",
+          "detail": [
+            {
+              "type": "p",
+              "text": "사진 2의 설명 자리입니다."
+            }
+          ]
+        },
+        {
+          "id": "photo-3",
+          "label": "사진 3",
+          "time": "1일차 22:00",
+          "image": "assets/evidence/dev-07-3.jpg",
+          "detail": [
+            {
+              "type": "p",
+              "text": "사진 3의 설명 자리입니다."
+            }
+          ]
+        },
+        {
+          "id": "photo-4",
+          "label": "사진 4",
+          "time": "1일차 23:00",
+          "image": "assets/evidence/dev-07-4.jpg",
+          "detail": [
+            {
+              "type": "p",
+              "text": "사진 4의 설명 자리입니다."
+            }
+          ]
+        },
+        {
+          "id": "photo-5",
+          "label": "사진 5",
+          "time": "1일차 24:00",
+          "image": "assets/evidence/dev-07-5.jpg",
+          "detail": [
+            {
+              "type": "p",
+              "text": "사진 5의 설명 자리입니다."
+            }
+          ]
+        }
+      ],
+      "locationId": "loc-2"
+    },
+    {
+      "id": "ev-08",
+      "name": "증거 8 (기록)",
+      "kind": "record",
+      "image": "assets/evidence/dev-08.jpg",
+      "summary": "증거 8의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b5-ev"
+      ],
+      "round": 5,
+      "detail": [
+        {
+          "type": "table",
+          "head": [
+            "시각",
+            "내용"
+          ],
+          "rows": [
+            [
+              "20:00",
+              "기록 1"
+            ],
+            [
+              "21:00",
+              "기록 2"
+            ]
+          ]
+        }
+      ],
+      "locationId": "loc-6"
+    },
+    {
+      "id": "ev-09",
+      "name": "증거 9 (기사)",
+      "kind": "article",
+      "image": "assets/evidence/dev-09.jpg",
+      "summary": "증거 9의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b5-ev"
+      ],
+      "round": 5,
+      "detail": [
+        {
+          "type": "p",
+          "text": "기사 본문 자리입니다. 자리 표시 문장입니다. 줄바꿈을 확인하려고 일부러 길게 적었습니다. 실제 사건의 글이 아닙니다."
+        },
+        {
+          "type": "image",
+          "src": "assets/evidence/dev-09-inline.jpg",
+          "alt": "증거 9의 본문 이미지 자리",
+          "caption": "본문 이미지 설명 자리"
+        }
+      ]
+    },
+    {
+      "id": "ev-10",
+      "name": "증거 10",
+      "kind": "object",
+      "image": "assets/evidence/dev-10.jpg",
+      "summary": "증거 10의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b5-ev"
+      ],
+      "round": 5,
+      "detail": [
+        {
+          "type": "p",
+          "text": "증거 10의 상세 설명."
+        }
+      ],
+      "locationId": "loc-4"
+    },
+    {
+      "id": "ev-11",
+      "name": "증거 11 (문서)",
+      "kind": "document",
+      "image": "assets/evidence/dev-11.jpg",
+      "summary": "증거 11의 한 줄 요약 자리입니다.",
+      "requires": [
+        "beat:b6-ev"
+      ],
+      "round": 6,
+      "detail": [
+        {
+          "type": "p",
+          "text": "증거 11의 상세 설명."
+        }
+      ]
+    },
+    {
+      "id": "ev-12",
+      "name": "증거 12 (비밀 기록)",
+      "kind": "record",
+      "image": "assets/evidence/dev-12.jpg",
+      "summary": "증거 12의 한 줄 요약 자리입니다.",
+      "requires": [
+        "secret:sec-a-1"
+      ],
+      "round": 6,
+      "detail": [
+        {
+          "type": "p",
+          "text": "비밀이 공개되면 보드에 추가되는 증거 자리입니다."
+        }
+      ]
+    },
+    {
+      "id": "ev-13",
+      "name": "증거 13 (비밀 문서)",
+      "kind": "document",
+      "image": "assets/evidence/dev-13.jpg",
+      "summary": "증거 13의 한 줄 요약 자리입니다.",
+      "requires": [
+        "secret:sec-c-2"
+      ],
+      "round": 6,
+      "detail": [
+        {
+          "type": "p",
+          "text": "비밀이 공개되면 보드에 추가되는 증거 자리입니다."
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "t-1",
+      "time": "17:00",
+      "label": "사건 흐름 1",
+      "detail": "시간표 1번 칸의 설명 자리입니다.",
+      "locationId": "loc-1"
+    },
+    {
+      "id": "t-2",
+      "time": "18:00",
+      "label": "사건 흐름 2",
+      "detail": "시간표 2번 칸의 설명 자리입니다.",
+      "locationId": "loc-2"
+    },
+    {
+      "id": "t-3",
+      "time": "19:00",
+      "label": "사건 흐름 3",
+      "detail": "시간표 3번 칸의 설명 자리입니다.",
+      "locationId": "loc-3"
+    },
+    {
+      "id": "t-4",
+      "time": "20:00",
+      "label": "사건 흐름 4",
+      "detail": "시간표 4번 칸의 설명 자리입니다.",
+      "uncertain": true,
+      "locationId": "loc-4",
+      "requires": [
+        "stage:stage-3"
+      ]
+    },
+    {
+      "id": "t-5",
+      "time": "21:00",
+      "label": "사건 흐름 5",
+      "detail": "시간표 5번 칸의 설명 자리입니다.",
+      "locationId": "loc-5",
+      "requires": [
+        "stage:stage-3"
+      ]
+    },
+    {
+      "id": "t-6",
+      "time": "22:00",
+      "label": "사건 흐름 6",
+      "detail": "시간표 6번 칸의 설명 자리입니다.",
+      "uncertain": true,
+      "locationId": "loc-6",
+      "requires": [
+        "stage:stage-3"
+      ]
+    },
+    {
+      "id": "t-7",
+      "time": "23:00",
+      "label": "사건 흐름 7",
+      "detail": "시간표 7번 칸의 설명 자리입니다.",
+      "requires": [
+        "extra:timeline-b"
+      ]
+    },
+    {
+      "id": "t-8",
+      "time": "00:00",
+      "label": "사건 흐름 8",
+      "detail": "시간표 8번 칸의 설명 자리입니다.",
+      "requires": [
+        "stage:stage-3"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-1",
+      "kicker": "1단계",
+      "title": "도입과 자기소개",
+      "objective": "1단계의 목표 자리입니다.",
+      "beats": [
+        {
+          "id": "b1-call",
+          "type": "call",
+          "title": "전화 자리",
+          "caller": "발신자 자리",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "사건 개요와 규칙 안내 자리입니다."
+            }
+          ]
+        },
+        {
+          "id": "b1-intro-a",
+          "type": "intro",
+          "suspectId": "s-a",
+          "blocks": [
+            {
+              "type": "quote",
+              "speaker": "s-a",
+              "text": "용의자 A의 자기소개 자리."
+            }
+          ]
+        },
+        {
+          "id": "b1-intro-b",
+          "type": "intro",
+          "suspectId": "s-b",
+          "blocks": [
+            {
+              "type": "quote",
+              "speaker": "s-b",
+              "text": "용의자 B의 자기소개 자리."
+            }
+          ]
+        },
+        {
+          "id": "b1-intro-c",
+          "type": "intro",
+          "suspectId": "s-c",
+          "blocks": [
+            {
+              "type": "quote",
+              "speaker": "s-c",
+              "text": "용의자 C의 자기소개 자리."
+            }
+          ]
+        },
+        {
+          "id": "b1-intro-d",
+          "type": "intro",
+          "suspectId": "s-d",
+          "blocks": [
+            {
+              "type": "quote",
+              "speaker": "s-d",
+              "text": "용의자 D의 자기소개 자리."
+            }
+          ]
+        },
+        {
+          "id": "b1-intro-e",
+          "type": "intro",
+          "suspectId": "s-e",
+          "blocks": [
+            {
+              "type": "quote",
+              "speaker": "s-e",
+              "text": "용의자 E의 자기소개 자리."
+            }
+          ]
+        },
+        {
+          "id": "b1-ev",
+          "type": "evidence",
+          "title": "첫 증거",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "첫 증거 공개 자리."
+            }
+          ],
+          "evidenceIds": [
+            "ev-01",
+            "ev-02",
+            "ev-06"
+          ]
+        }
+      ],
+      "advanceLabel": "다음 단계로"
+    },
+    {
+      "id": "stage-2",
+      "kicker": "2단계",
+      "title": "1차 추리",
+      "objective": "2단계의 목표 자리입니다.",
+      "beats": [
+        {
+          "id": "b2-msg",
+          "type": "evidence",
+          "title": "문자",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "문자 공개 자리."
+            }
+          ],
+          "evidenceIds": [
+            "ev-04"
+          ]
+        },
+        {
+          "id": "b2-doc",
+          "type": "evidence",
+          "title": "감정 소견서",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "감정 소견서 공개 자리."
+            }
+          ],
+          "evidenceIds": [
+            "ev-05",
+            "ev-03"
+          ]
+        },
+        {
+          "id": "b2-ask",
+          "type": "interrogation",
+          "title": "심문",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "심문 안내 자리."
+            }
+          ]
+        }
+      ],
+      "advanceLabel": "다음 단계로"
+    },
+    {
+      "id": "stage-3",
+      "kicker": "3단계",
+      "title": "사진 증거",
+      "objective": "3단계의 목표 자리입니다.",
+      "beats": [
+        {
+          "id": "b3-photo",
+          "type": "evidence",
+          "title": "사진",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "사진 공개 자리."
+            }
+          ],
+          "evidenceIds": [
+            "ev-07"
+          ]
+        },
+        {
+          "id": "b3-ask",
+          "type": "interrogation",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "심문 안내 자리."
+            }
+          ]
+        }
+      ],
+      "advanceLabel": "다음 단계로"
+    },
+    {
+      "id": "stage-4",
+      "kicker": "4단계",
+      "title": "고백과 투표",
+      "objective": "4단계의 목표 자리입니다.",
+      "beats": [
+        {
+          "id": "b4-conf",
+          "type": "confession",
+          "suspectId": "s-d",
+          "title": "고백",
+          "blocks": [
+            {
+              "type": "quote",
+              "speaker": "s-d",
+              "text": "고백 대사 자리."
+            }
+          ]
+        },
+        {
+          "id": "b4-vote",
+          "type": "vote",
+          "title": "투표",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "투표 안내 자리."
+            }
+          ]
+        }
+      ],
+      "advanceLabel": "다음 단계로"
+    },
+    {
+      "id": "stage-5",
+      "kicker": "5단계",
+      "title": "후반전 증거",
+      "objective": "5단계의 목표 자리입니다.",
+      "beats": [
+        {
+          "id": "b5-nar",
+          "type": "narration",
+          "title": "후반전",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "후반전 서술 자리."
+            }
+          ]
+        },
+        {
+          "id": "b5-ev",
+          "type": "evidence",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "후반전 증거 공개 자리."
+            }
+          ],
+          "evidenceIds": [
+            "ev-08",
+            "ev-09",
+            "ev-10"
+          ]
+        }
+      ],
+      "advanceLabel": "다음 단계로"
+    },
+    {
+      "id": "stage-6",
+      "kicker": "6단계",
+      "title": "탐정 의뢰 결과",
+      "objective": "6단계의 목표 자리입니다.",
+      "beats": [
+        {
+          "id": "b6-req",
+          "type": "requests",
+          "title": "탐정 의뢰",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "의뢰 안내 자리."
+            }
+          ]
+        },
+        {
+          "id": "b6-ev",
+          "type": "evidence",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "의뢰와 함께 공개되는 증거 자리."
+            }
+          ],
+          "evidenceIds": [
+            "ev-11"
+          ]
+        }
+      ],
+      "advanceLabel": "다음 단계로"
+    },
+    {
+      "id": "stage-7",
+      "kicker": "7단계",
+      "title": "최종 심문과 지목",
+      "objective": "7단계의 목표 자리입니다.",
+      "beats": [
+        {
+          "id": "b7-nar",
+          "type": "narration",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "최종 단계 서술 자리."
+            }
+          ]
+        },
+        {
+          "id": "b7-ask",
+          "type": "interrogation",
+          "title": "최종 심문",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "최종 심문 안내 자리."
+            }
+          ]
+        },
+        {
+          "id": "b7-acc",
+          "type": "accusation",
+          "title": "지목",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "지목 안내 자리."
+            }
+          ]
+        }
+      ],
+      "advanceLabel": "지목하기"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "sec-a-1",
+      "suspectId": "s-a",
+      "probe": "조사 방법 A-1",
+      "title": "용의자 A의 비밀 1",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 A의 비밀 1 조사 결과 자리입니다."
+        }
+      ],
+      "evidenceId": "ev-12"
+    },
+    {
+      "id": "sec-a-2",
+      "suspectId": "s-a",
+      "probe": "조사 방법 A-2",
+      "title": "용의자 A의 비밀 2",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 A의 비밀 2 조사 결과 자리입니다."
+        }
+      ]
+    },
+    {
+      "id": "sec-b-1",
+      "suspectId": "s-b",
+      "probe": "조사 방법 B-1",
+      "title": "용의자 B의 비밀 1",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 B의 비밀 1 조사 결과 자리입니다."
+        }
+      ]
+    },
+    {
+      "id": "sec-b-2",
+      "suspectId": "s-b",
+      "probe": "조사 방법 B-2",
+      "title": "용의자 B의 비밀 2",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 B의 비밀 2 조사 결과 자리입니다."
+        }
+      ]
+    },
+    {
+      "id": "sec-c-1",
+      "suspectId": "s-c",
+      "probe": "조사 방법 C-1",
+      "title": "용의자 C의 비밀 1",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 C의 비밀 1 조사 결과 자리입니다."
+        }
+      ]
+    },
+    {
+      "id": "sec-c-2",
+      "suspectId": "s-c",
+      "probe": "조사 방법 C-2",
+      "title": "용의자 C의 비밀 2",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 C의 비밀 2 조사 결과 자리입니다."
+        }
+      ],
+      "evidenceId": "ev-13"
+    },
+    {
+      "id": "sec-d-1",
+      "suspectId": "s-d",
+      "probe": "조사 방법 D-1",
+      "title": "용의자 D의 비밀 1",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 D의 비밀 1 조사 결과 자리입니다."
+        }
+      ]
+    },
+    {
+      "id": "sec-d-2",
+      "suspectId": "s-d",
+      "probe": "조사 방법 D-2",
+      "title": "용의자 D의 비밀 2",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 D의 비밀 2 조사 결과 자리입니다."
+        }
+      ]
+    },
+    {
+      "id": "sec-e-1",
+      "suspectId": "s-e",
+      "probe": "조사 방법 E-1",
+      "title": "용의자 E의 비밀 1",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 E의 비밀 1 조사 결과 자리입니다."
+        }
+      ]
+    },
+    {
+      "id": "sec-e-2",
+      "suspectId": "s-e",
+      "probe": "조사 방법 E-2",
+      "title": "용의자 E의 비밀 2",
+      "result": [
+        {
+          "type": "p",
+          "text": "용의자 E의 비밀 2 조사 결과 자리입니다."
+        }
+      ]
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "c-a-1",
+      "suspectId": "s-a",
+      "statementId": "st-a-1",
+      "accepts": [
+        {
+          "evidenceId": "ev-01"
+        }
+      ],
+      "result": [
+        {
+          "type": "p",
+          "text": "A의 모순 장면 1 자리입니다."
+        },
+        {
+          "type": "quote",
+          "speaker": "s-a",
+          "text": "A가 진술을 번복하는 대사 자리."
+        }
+      ]
+    },
+    {
+      "id": "c-a-2",
+      "suspectId": "s-a",
+      "statementId": "st-a-3",
+      "accepts": [
+        {
+          "evidenceId": "ev-12"
+        }
+      ],
+      "requires": [
+        "secret:sec-a-1"
+      ],
+      "result": [
+        {
+          "type": "p",
+          "text": "A의 모순 장면 2 자리입니다."
+        },
+        {
+          "type": "quote",
+          "speaker": "s-a",
+          "text": "A가 진술을 번복하는 대사 자리."
+        }
+      ]
+    },
+    {
+      "id": "c-b-1",
+      "suspectId": "s-b",
+      "statementId": "st-b-1",
+      "accepts": [
+        {
+          "evidenceId": "ev-07",
+          "itemId": "photo-2"
+        }
+      ],
+      "result": [
+        {
+          "type": "p",
+          "text": "B의 모순 장면 1 자리입니다."
+        },
+        {
+          "type": "quote",
+          "speaker": "s-b",
+          "text": "B가 진술을 번복하는 대사 자리."
+        }
+      ]
+    },
+    {
+      "id": "c-b-2",
+      "suspectId": "s-b",
+      "statementId": "st-b-3",
+      "accepts": [
+        {
+          "evidenceId": "ev-03"
+        }
+      ],
+      "requires": [
+        "asked:q-b-2"
+      ],
+      "result": [
+        {
+          "type": "p",
+          "text": "B의 모순 장면 2 자리입니다."
+        },
+        {
+          "type": "quote",
+          "speaker": "s-b",
+          "text": "B가 진술을 번복하는 대사 자리."
+        }
+      ]
+    },
+    {
+      "id": "c-c-1",
+      "suspectId": "s-c",
+      "statementId": "st-c-1",
+      "accepts": [
+        {
+          "evidenceId": "ev-04",
+          "itemId": "msg-3"
+        }
+      ],
+      "result": [
+        {
+          "type": "p",
+          "text": "C의 모순 장면 1 자리입니다."
+        },
+        {
+          "type": "quote",
+          "speaker": "s-c",
+          "text": "C가 진술을 번복하는 대사 자리."
+        }
+      ]
+    },
+    {
+      "id": "c-d-1",
+      "suspectId": "s-d",
+      "statementId": "st-d-1",
+      "accepts": [
+        {
+          "evidenceId": "ev-05"
+        },
+        {
+          "evidenceId": "ev-07",
+          "itemId": "photo-4"
+        }
+      ],
+      "result": [
+        {
+          "type": "p",
+          "text": "D의 모순 장면 1 자리입니다."
+        },
+        {
+          "type": "quote",
+          "speaker": "s-d",
+          "text": "D가 진술을 번복하는 대사 자리."
+        }
+      ]
+    },
+    {
+      "id": "c-e-1",
+      "suspectId": "s-e",
+      "statementId": "st-e-1",
+      "accepts": [
+        {
+          "evidenceId": "ev-09"
+        }
+      ],
+      "result": [
+        {
+          "type": "p",
+          "text": "E의 모순 장면 1 자리입니다."
+        },
+        {
+          "type": "quote",
+          "speaker": "s-e",
+          "text": "E가 진술을 번복하는 대사 자리."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "level": 1,
+      "text": "힌트 1단계 자리입니다."
+    },
+    {
+      "level": 2,
+      "text": "힌트 2단계 자리입니다."
+    },
+    {
+      "level": 3,
+      "text": "힌트 3단계 자리입니다."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      {
+        "id": "motive-2",
+        "label": "동기 2"
+      },
+      {
+        "id": "motive-3",
+        "label": "동기 3"
+      },
+      {
+        "id": "motive-1",
+        "label": "동기 1"
+      },
+      {
+        "id": "motive-4",
+        "label": "동기 4"
+      }
+    ],
+    "methods": [
+      {
+        "id": "method-3",
+        "label": "수법 3"
+      },
+      {
+        "id": "method-1",
+        "label": "수법 1"
+      },
+      {
+        "id": "method-4",
+        "label": "수법 4"
+      },
+      {
+        "id": "method-2",
+        "label": "수법 2"
+      }
+    ],
+    "solution": {
+      "culprit": "s-a",
+      "motive": "motive-1",
+      "method": "method-1"
+    },
+    "wrongAxis": {
+      "culprit": "범인이 틀렸을 때의 문장 자리.",
+      "motive": "동기가 틀렸을 때의 문장 자리.",
+      "method": "수법이 틀렸을 때의 문장 자리."
+    },
+    "epilogue": [
+      {
+        "type": "p",
+        "text": "정답 결말 자리입니다."
+      }
+    ],
+    "failEpilogue": [
+      {
+        "type": "p",
+        "text": "실패 결말 자리입니다."
+      }
+    ]
+  },
+  "grading": {
+    "firstTry": 70,
+    "retry": 45,
+    "perContradiction": 5,
+    "contradictionCap": 30,
+    "perHint": -5,
+    "ranks": [
+      {
+        "id": "S",
+        "min": 90,
+        "title": "등급 S",
+        "text": "등급 S 설명 자리."
+      },
+      {
+        "id": "A",
+        "min": 70,
+        "title": "등급 A",
+        "text": "등급 A 설명 자리."
+      },
+      {
+        "id": "B",
+        "min": 0,
+        "title": "등급 B",
+        "text": "등급 B 설명 자리."
+      }
+    ],
+    "failRank": {
+      "id": "F",
+      "title": "등급 F",
+      "text": "실패 등급 설명 자리."
+    }
+  }
+}
